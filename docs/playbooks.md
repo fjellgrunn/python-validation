@@ -1,0 +1,37 @@
+# Fjell validation for Python playbooks
+
+## Change the component
+
+1. Validate the five-item ledger and then remove its account, statement or merchant.
+   Inspect each resulting error. Reverse the locations of one entry and check rejection.
+2. Put a repeated local zero under a second account. Confirm that matching only the
+   leaf type or the immediate parent fails the identity check.
+3. Check duplicate snapshots, a dangling aggregation and a valid reference cycle.
+4. Keep authentication and business policy separate. A complete snapshot can still be
+   unauthorized for the caller.
+
+## Verify in isolation
+
+Use a clean checkout with Python 3.11+ and Git. The following commands exercise this package.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+python -m pytest
+ruff check src tests
+ruff format --check src tests
+mypy src
+python -m pytest --cov=fjell_validation --cov-branch
+python -m build
+```
+
+## Check downstream compatibility
+
+Pin the new commit in a disposable checkout of the [Python integration repository](https://github.com/fjellgrunn/python).
+Update each intervening dependent in order so all callers use one copy of each typed contract.
+Re-run the account and storage exercises and compare the output with the
+[shared fixture](https://github.com/fjellgrunn/graph-api/blob/main/fixtures/items.json).
+Read the [cross-language playbook](https://getfjell.com/agents.html#exchange) before
+changing identity, wire data or ordering. Preserve the last known working references
+until downstream verification finishes. Restore those references if it fails.
