@@ -1,4 +1,10 @@
+[![Fjell Validation · Python. Check keys and records at the boundary.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-validation.jpg)](https://getfjell.com/validation.html?language=python)
+
+[Field guide](https://getfjell.com/validation.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-validation) · [Connections](https://getfjell.com/architecture.html?language=python#part-validation) · [Playbook](https://github.com/fjellgrunn/python-validation/blob/f35f435b939695f5b3b4d2dd4ee6f919e76302f2/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell validation for Python
+
+> Check a key at a boundary. Accept a numeric zero, then swap two parents and require the malformed path to fail.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
